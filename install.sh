@@ -28,7 +28,7 @@ echo "== 2/6 Installing Python packages =="
 if python -c "import rapidfuzz" 2>/dev/null; then
   echo "rapidfuzz already installed."
 else
-  pip install scikit-build-core pybind11 setuptools
+  pip install scikit-build-core pybind11 setuptools hatch-fancy-pypi-readme
   pip install --no-build-isolation rapidfuzz
 fi
 
