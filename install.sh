@@ -4,7 +4,7 @@ set -e
 
 REPO_RAW="https://raw.githubusercontent.com/SeifMorsi/Ayah-Finder/main"
 MODEL_URL="https://github.com/SeifMorsi/Ayah-Finder/releases/download/v1/ggml-base-ar-quran-f16-fixed.bin"
-WHISPER_REF="PASTE_HASH_HERE"
+WHISPER_REF="eacbd8234c6654cdbf2c377f72b2106875479bdc"
 # --------------------------------------------
 
 DIR="$HOME/whisper.cpp"
