@@ -2,10 +2,9 @@
 # Ayah Finder installer for Termux. Safe to re-run: finished steps are skipped.
 set -e
 
-# ---- EDIT THESE THREE BEFORE PUBLISHING ----
-REPO_RAW="https://raw.githubusercontent.com/YOUR_GITHUB_USER/ayah-finder/main"
-MODEL_URL="https://huggingface.co/YOUR_USER/YOUR_REPO/resolve/main/ggml-base-ar-quran-f16-fixed.bin"
-WHISPER_REF="master"   # better: pin to the exact commit hash that works for you
+REPO_RAW="https://raw.githubusercontent.com/SeifMorsi/Ayah-Finder/main"
+MODEL_URL="https://github.com/SeifMorsi/Ayah-Finder/releases/download/v1/ggml-base-ar-quran-f16-fixed.bin"
+WHISPER_REF="PASTE_HASH_HERE"
 # --------------------------------------------
 
 DIR="$HOME/whisper.cpp"
