@@ -10,15 +10,19 @@ WHISPER_REF="eacbd8234c6654cdbf2c377f72b2106875479bdc"
 DIR="$HOME/whisper.cpp"
 MODEL="ggml-base-ar-quran-f16-fixed.bin"
 
+export DEBIAN_FRONTEND=noninteractive
+APT_OPTS='-o Dpkg::Options::=--force-confold'
+
 echo "== 1/6 Installing packages =="
-ok=0
-for i in 1 2 3 4; do
-  if pkg update -y; then ok=1; break; fi
-  echo "Mirror problem, trying another one ($i/4)..."
-  sleep 3
-done
-[ "$ok" = 1 ] || { echo "Package servers are unreliable right now. Run the install command again in a few minutes."; exit 1; }
-pkg install -y git cmake clang make ffmpeg python termux-api curl
+if ! pkg update -y; then
+  echo "Mirror problem - switching to the main Termux server..."
+  rm -f "$PREFIX/etc/apt/sources.list"
+  echo "deb https://packages-cf.termux.dev/apt/termux-main stable main" > "$PREFIX/etc/apt/sources.list"
+  apt-get update
+fi
+# Full upgrade first: a partial upgrade can break ffmpeg and other tools.
+apt-get -y $APT_OPTS upgrade
+apt-get -y $APT_OPTS install git cmake clang make ffmpeg python termux-api curl
 
 echo "== 2/6 Installing Python packages =="
 if python -c "import rapidfuzz" 2>/dev/null; then
@@ -45,7 +49,12 @@ fi
 
 echo "== 5/6 Downloading model and files =="
 mkdir -p "$DIR/models"
-curl -L --fail -C - -o "$DIR/models/$MODEL" "$MODEL_URL"
+if [ ! -s "$DIR/models/$MODEL" ]; then
+  curl -L --fail -C - -o "$DIR/models/$MODEL.part" "$MODEL_URL"
+  mv "$DIR/models/$MODEL.part" "$DIR/models/$MODEL"
+else
+  echo "Model already downloaded."
+fi
 for f in identify.sh quran_match.py surah_names.py quran_data.json; do
   curl -L --fail -o "$DIR/$f" "$REPO_RAW/$f"
 done
