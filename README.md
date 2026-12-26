@@ -12,7 +12,7 @@ Like Shazam, but for Quran verses.
 Paste into Termux and wait. The whisper.cpp build takes 10-20 minutes.
 Needs about 1 GB free storage and a Wi-Fi connection for the downloads.
 
-    curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ayah-finder/main/install.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/SeifMorsi/Ayah-Finder/main/install.sh | bash
 
 ## Use
 - Add the **Termux:Widget** widget to your home screen and tap **quran_identify**.
