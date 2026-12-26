@@ -11,7 +11,13 @@ DIR="$HOME/whisper.cpp"
 MODEL="ggml-base-ar-quran-f16-fixed.bin"
 
 echo "== 1/6 Installing packages =="
-pkg update -y
+ok=0
+for i in 1 2 3 4; do
+  if pkg update -y; then ok=1; break; fi
+  echo "Mirror problem, trying another one ($i/4)..."
+  sleep 3
+done
+[ "$ok" = 1 ] || { echo "Package servers are unreliable right now. Run the install command again in a few minutes."; exit 1; }
 pkg install -y git cmake clang make ffmpeg python termux-api curl
 
 echo "== 2/6 Installing Python packages =="
